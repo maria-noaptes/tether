@@ -1,3 +1,10 @@
+import {
+  DocumentIcon,
+  ChatBubbleIcon,
+  LinkIcon,
+  DatabaseIcon,
+} from "@/components/Icons";
+
 export default function Home() {
   return (
     <div className="h-full">
@@ -130,8 +137,8 @@ export default function Home() {
             </div>
             <div className="space-y-3">
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-emerald-600 text-sm">📄</span>
+                <div className="w-8 h-8 bg-emerald-100 rounded-full flex items-center justify-center flex-shrink-0 text-emerald-600">
+                  <DocumentIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-900 font-medium">
@@ -144,8 +151,8 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-blue-600 text-sm">💬</span>
+                <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 text-blue-600">
+                  <ChatBubbleIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-900 font-medium">
@@ -158,8 +165,8 @@ export default function Home() {
                 </div>
               </div>
               <div className="flex items-start gap-3">
-                <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0">
-                  <span className="text-purple-600 text-sm">🔗</span>
+                <div className="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0 text-purple-600">
+                  <LinkIcon className="w-4 h-4" />
                 </div>
                 <div>
                   <p className="text-sm text-gray-900 font-medium">

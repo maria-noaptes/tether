@@ -1,3 +1,18 @@
+import {
+  LightningIcon,
+  CheckMarkIcon,
+  DocumentIcon,
+  LinkIcon,
+  ClipboardIcon,
+  WarningIcon,
+  BuildingIcon,
+  ScalesIcon,
+  PlusIcon,
+  TargetIcon,
+  CalendarIcon,
+  UsersIcon,
+} from "@/components/Icons";
+
 export default function PreluarePage() {
   return (
     <div className="h-full bg-gray-50">
@@ -42,7 +57,8 @@ export default function PreluarePage() {
           {/* Processing Demo */}
           <div className="bg-white rounded-xl shadow-md p-6">
             <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <span>⚡</span> Procesare Automată
+              <LightningIcon className="w-5 h-5 text-emerald-600" />
+              Procesare Automată
             </h3>
             <div className="space-y-4">
               <div className="flex items-center gap-4 p-4 bg-emerald-50 rounded-lg border-l-4 border-emerald-500">
@@ -92,7 +108,8 @@ export default function PreluarePage() {
           {/* Smart Tag Confirmation Demo */}
           <div className="bg-white rounded-xl shadow-md p-6">
             <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-              <span>🎯</span> Confirmare Inteligentă
+              <TargetIcon className="w-5 h-5 text-emerald-600" />
+              Confirmare Inteligentă
             </h3>
             <div className="bg-gradient-to-br from-emerald-50 to-teal-50 rounded-xl p-6 border-2 border-emerald-200">
               <div className="mb-4">
@@ -154,10 +171,172 @@ export default function PreluarePage() {
           </div>
         </div>
 
+        {/* Intelligent Anchoring Section */}
+        <div className="bg-white rounded-xl shadow-md p-6 mb-8">
+          <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
+            <LinkIcon className="w-5 h-5 text-emerald-600" />
+            Ancorare Inteligentă (Linking Related)
+          </h3>
+          <p className="text-gray-600 mb-6">
+            Sistemul detectează automat documente și informații conexe pentru a
+            crea o rețea de conexiuni (tethering)
+          </p>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Versiuni Anterioare */}
+            <div className="border-2 border-gray-200 rounded-lg p-5 hover:border-emerald-400 hover:shadow-md transition">
+              <div className="flex items-center gap-2 mb-4">
+                <DocumentIcon className="w-6 h-6 text-emerald-600" />
+                <h4 className="font-bold text-gray-900">Versiuni Anterioare</h4>
+              </div>
+              <p className="text-sm text-gray-600 mb-4">
+                Detectarea duplicatelor și versiunilor anterioare ale aceluiași
+                document
+              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-3 p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                  <WarningIcon className="w-5 h-5 text-yellow-600 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-gray-900">
+                      Contract Închiriere v2.1
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      95% similar - Modificări: clausola 3, 7
+                    </p>
+                    <p className="text-xs text-gray-500 mt-1">
+                      Versiune din 15 ianuarie 2026
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <button className="mt-3 text-sm text-emerald-600 font-semibold hover:text-emerald-700">
+                Compară versiuni →
+              </button>
+            </div>
+
+            {/* Documente Conexe */}
+            <div className="border-2 border-gray-200 rounded-lg p-5 hover:border-emerald-400 hover:shadow-md transition">
+              <div className="flex items-center gap-2 mb-4">
+                <LinkIcon className="w-6 h-6 text-emerald-600" />
+                <h4 className="font-bold text-gray-900">Documente Conexe</h4>
+              </div>
+              <p className="text-sm text-gray-600 mb-4">
+                Documente legate semantic (contracte cu amendamente, facturi cu
+                note de credit)
+              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                  <ClipboardIcon className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-gray-900">
+                      Amendament Contract
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      Se referă la capitolele 2 și 4
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 bg-blue-50 rounded-lg border border-blue-200">
+                  <DocumentIcon className="w-5 h-5 text-blue-600 flex-shrink-0" />
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-gray-900">
+                      Nota de Credit
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      Corecție pentru factură din 12 ianuarie
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <button className="mt-3 text-sm text-emerald-600 font-semibold hover:text-emerald-700">
+                Vezi toate legăturile →
+              </button>
+            </div>
+
+            {/* Persoane/Companii */}
+            <div className="border-2 border-gray-200 rounded-lg p-5 hover:border-emerald-400 hover:shadow-md transition">
+              <div className="flex items-center gap-2 mb-4">
+                <UsersIcon className="w-6 h-6 text-emerald-600" />
+                <h4 className="font-bold text-gray-900">Persoane/Companii</h4>
+              </div>
+              <p className="text-sm text-gray-600 mb-4">
+                Entități menționate și alte documente asociate lor
+              </p>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-gray-900">
+                      Orange România SRL
+                    </p>
+                    <p className="text-xs text-gray-600">CUI: 123456789</p>
+                  </div>
+                  <span className="px-2 py-1 bg-purple-200 text-purple-700 text-xs rounded font-semibold">
+                    8 documente
+                  </span>
+                </div>
+                <div className="flex items-center justify-between p-3 bg-purple-50 rounded-lg border border-purple-200">
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-gray-900">
+                      Ioan Popescu (Furnizor)
+                    </p>
+                    <p className="text-xs text-gray-600">3 contracte active</p>
+                  </div>
+                  <span className="px-2 py-1 bg-purple-200 text-purple-700 text-xs rounded font-semibold">
+                    5 documente
+                  </span>
+                </div>
+              </div>
+              <button className="mt-3 text-sm text-emerald-600 font-semibold hover:text-emerald-700">
+                Vezi toate entityurile →
+              </button>
+            </div>
+
+            {/* Termene din Calendar */}
+            <div className="border-2 border-gray-200 rounded-lg p-5 hover:border-emerald-400 hover:shadow-md transition">
+              <div className="flex items-center gap-2 mb-4">
+                <CalendarIcon className="w-6 h-6 text-emerald-600" />
+                <h4 className="font-bold text-gray-900">Termene Calendar</h4>
+              </div>
+              <p className="text-sm text-gray-600 mb-4">
+                Termene de scadență și conflicte cu alte evenimente
+              </p>
+              <div className="space-y-2">
+                <div className="flex items-start gap-3 p-3 bg-red-50 rounded-lg border border-red-200">
+                  <span className="text-lg flex-shrink-0">⏰</span>
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-gray-900">
+                      Scadență Plată
+                    </p>
+                    <p className="text-xs text-gray-600">20 februarie 2026</p>
+                    <p className="text-xs text-red-600 font-semibold mt-1">
+                      15 zile rămase
+                    </p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 bg-orange-50 rounded-lg border border-orange-200">
+                  <span className="text-lg flex-shrink-0">📌</span>
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-gray-900">
+                      Conflict: Apare și în dosarul &ldquo;Litigii&rdquo;
+                    </p>
+                    <p className="text-xs text-gray-600">
+                      același termen de plată
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <button className="mt-3 text-sm text-emerald-600 font-semibold hover:text-emerald-700">
+                Încrucișează cu calendarul →
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* Smart Connectors Section */}
         <div className="bg-white rounded-xl shadow-md p-6 mb-8">
           <h3 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-            <span>🔗</span> Conectori Automați (Smart Connectors)
+            <LinkIcon className="w-5 h-5 text-emerald-600" />
+            Conectori Automați (Smart Connectors)
           </h3>
           <p className="text-gray-600 mb-6">
             Conectează-te la portalurile oficiale pentru preluare automată a
@@ -167,8 +346,8 @@ export default function PreluarePage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div className="border-2 border-gray-200 rounded-lg p-4 hover:border-emerald-400 transition">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <span className="text-2xl">🏛️</span>
+                <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center text-emerald-600">
+                   <BuildingIcon className="w-6 h-6" />
                 </div>
                 <div>
                   <h4 className="font-bold text-gray-900">ANAF / SPV</h4>

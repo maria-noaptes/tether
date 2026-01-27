@@ -410,7 +410,7 @@ export default function ConversatiiPage() {
                 </div>
 
                 <div className="flex items-center gap-3 p-2 hover:bg-gray-50 rounded cursor-pointer">
-                  <div className="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center text-white font-bold">
+                  <div className="w-10 h-10 bg-emerald-500 rounded-full flex items-center justify-center font-bold">
                     🤖
                   </div>
                   <div className="flex-1">
@@ -425,26 +425,28 @@ export default function ConversatiiPage() {
             </div>
 
             {/* Conversation Types */}
-            <div className="bg-gradient-to-br from-emerald-500 to-teal-600 rounded-xl shadow-md p-6 text-white">
-              <h3 className="text-lg font-bold mb-4">Tipuri de Conversații</h3>
+            <div className="bg-gradient-to-br from-indigo-600 to-purple-600 rounded-xl shadow-md p-6">
+              <h3 className="text-lg font-bold text-white mb-4">
+                Tipuri de Conversații
+              </h3>
               <div className="space-y-3 text-sm">
-                <div className="bg-white bg-opacity-20 rounded-lg p-3">
-                  <p className="font-semibold mb-1">🤖 User2Doc</p>
-                  <p className="text-xs text-emerald-50">
+                <div className="bg-white bg-opacity-20 rounded-lg p-3 backdrop-blur-sm">
+                  <p className="font-semibold text-white mb-1">🤖 User2Doc</p>
+                  <p className="text-xs text-white text-opacity-95">
                     Întreabă documentul direct. AI-ul răspunde cu surse
                     ancorate.
                   </p>
                 </div>
-                <div className="bg-white bg-opacity-20 rounded-lg p-3">
-                  <p className="font-semibold mb-1">👥 User2User</p>
-                  <p className="text-xs text-emerald-50">
+                <div className="bg-white bg-opacity-20 rounded-lg p-3 backdrop-blur-sm">
+                  <p className="font-semibold text-white mb-1">👥 User2User</p>
+                  <p className="text-xs text-white text-opacity-95">
                     Discuții pe marginea paragrafelor. Comentariile rămân
                     ancorate.
                   </p>
                 </div>
-                <div className="bg-white bg-opacity-20 rounded-lg p-3">
-                  <p className="font-semibold mb-1">📁 User2Group</p>
-                  <p className="text-xs text-emerald-50">
+                <div className="bg-white bg-opacity-20 rounded-lg p-3 backdrop-blur-sm">
+                  <p className="font-semibold text-white mb-1">📁 User2Group</p>
+                  <p className="text-xs text-white text-opacity-95">
                     Chat general pentru dosar. Strategii și decizii la nivel
                     înalt.
                   </p>
