@@ -12,6 +12,7 @@ import {
   CalendarIcon,
   UsersIcon,
 } from "@/components/Icons";
+import DocumentUploadSection from "@/components/DocumentUploadSection";
 
 export default function PreluarePage() {
   return (
@@ -31,27 +32,7 @@ export default function PreluarePage() {
 
       <div className="p-8 max-w-6xl mx-auto">
         {/* Main Upload Area */}
-        <div className="bg-white rounded-xl shadow-lg p-12 mb-8 border-2 border-dashed border-gray-300 hover:border-emerald-500 transition-all">
-          <div className="text-center">
-            <div className="w-24 h-24 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <span className="text-5xl">📸</span>
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-3">
-              Scanează sau Încarcă Document
-            </h2>
-            <p className="text-gray-600 mb-6 max-w-xl mx-auto">
-              Trage și plasează un fișier aici sau apasă pentru a selecta.
-              Aplicația va detecta automat tipul de document și va extrage
-              datele importante.
-            </p>
-            <button className="bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 px-8 rounded-xl transition shadow-lg hover:shadow-xl">
-              Selectează Fișier
-            </button>
-            <div className="mt-4 text-sm text-gray-500">
-              sau scanează cu camera mobilului
-            </div>
-          </div>
-        </div>
+        <DocumentUploadSection />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
           {/* Processing Demo */}
