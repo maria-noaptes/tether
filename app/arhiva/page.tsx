@@ -1,9 +1,97 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+
+interface Image {
+  id: number;
+  name: string;
+  created_at: string;
+}
 
 export default function ArhivaPage() {
-  const [viewMode, setViewMode] = useState<"list" | "document">("list");
+  const [images, setImages] = useState<Image[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [selectedImage, setSelectedImage] = useState<Image | null>(null);
+  const [selectedImageData, setSelectedImageData] = useState<string | null>(null);
+  const [loadingImage, setLoadingImage] = useState(false);
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch("/api/images");
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch images");
+        }
+
+        const data = await response.json();
+        setImages(data.images || []);
+        setError(null);
+      } catch (err) {
+        const errorMessage =
+          err instanceof Error ? err.message : "Failed to load images";
+        setError(errorMessage);
+        console.error("Fetch error:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchImages();
+  }, []);
+
+  // Fetch image data when selectedImage changes
+  useEffect(() => {
+    if (!selectedImage) {
+      setSelectedImageData(null);
+      return;
+    }
+
+    const fetchImageData = async () => {
+      try {
+        setLoadingImage(true);
+        const response = await fetch(`/api/images/${selectedImage.id}`);
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch image data");
+        }
+
+        const data = await response.json();
+        setSelectedImageData(data.dataUrl);
+      } catch (err) {
+        console.error("Failed to load image:", err);
+        setSelectedImageData(null);
+      } finally {
+        setLoadingImage(false);
+      }
+    };
+
+    fetchImageData();
+  }, [selectedImage]);
+
+  const formatDate = (dateString: string) => {
+    const date = new Date(dateString);
+    return date.toLocaleDateString("ro-RO", {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    });
+  };
+
+  const getImagePreview = (imageName: string) => {
+    // Generate a preview URL for the image (we'll use a data URL or placeholder)
+    const ext = imageName.split(".").pop()?.toLowerCase();
+    if (["png", "jpg", "jpeg"].includes(ext || "")) {
+      return `🖼️`;
+    } else if (ext === "pdf") {
+      return `📄`;
+    }
+    return `📋`;
+  };
 
   return (
     <div className="h-full bg-gray-50">
@@ -14,28 +102,230 @@ export default function ArhivaPage() {
             📁 Arhiva Documentelor
           </h1>
           <p className="text-gray-600">
-            The Archive - Biblioteca ta inteligentă de documente ancorate
+            Biblioteca ta inteligentă de documente - {images.length} documente
+            încărcate
           </p>
         </div>
       </div>
 
       <div className="p-8 max-w-7xl mx-auto">
-        {viewMode === "list" ? (
+        {/* Search Bar */}
+        <div className="mb-8">
+          <div className="relative">
+            <input
+              type="text"
+              placeholder="Căutare semantică... (ex: 'Contract', 'Factură Orange')"
+              className="w-full px-6 py-4 text-lg border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none shadow-sm"
+            />
+            <span className="absolute right-4 top-1/2 -translate-y-1/2 text-2xl">
+              🔍
+            </span>
+          </div>
+        </div>
+
+        {/* Error State */}
+        {error && (
+          <div className="mb-8 p-4 bg-red-100 border-l-4 border-red-500 rounded-lg">
+            <p className="text-red-700 font-semibold">Eroare: {error}</p>
+          </div>
+        )}
+
+        {/* Loading State */}
+        {loading && (
+          <div className="mb-8 p-8 bg-white rounded-xl shadow-md text-center">
+            <div className="inline-block">
+              <div className="w-8 h-8 border-4 border-emerald-200 border-t-emerald-500 rounded-full animate-spin"></div>
+            </div>
+            <p className="mt-4 text-gray-600">Se încarcă documentele...</p>
+          </div>
+        )}
+
+        {/* Empty State */}
+        {!loading && !error && images.length === 0 && (
+          <div className="bg-white rounded-xl shadow-md p-12 text-center">
+            <div className="text-6xl mb-4">📭</div>
+            <h3 className="text-2xl font-bold text-gray-900 mb-2">
+              Nicio imagine încărcată
+            </h3>
+            <p className="text-gray-600 mb-6">
+              Mergi la secțiunea &ldquo;Preluare Documente&rdquo; pentru a încărca
+              documentele tale
+            </p>
+            <a
+              href="/preluare"
+              className="inline-block bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-8 rounded-xl transition shadow-lg hover:shadow-xl"
+            >
+              Mergi la Preluare →
+            </a>
+          </div>
+        )}
+
+        {/* Images Grid */}
+        {!loading && !error && images.length > 0 && (
           <>
-            {/* Search Bar */}
-            <div className="mb-6">
-              <div className="relative">
-                <input
-                  type="text"
-                  placeholder="Căutare semantică... (ex: 'Contractul de închiriere de la depozitul din Cluj' sau 'Actul semnat cu domnul Ionescu vara trecută')"
-                  className="w-full px-6 py-4 text-lg border-2 border-gray-300 rounded-xl focus:border-emerald-500 focus:outline-none shadow-sm"
-                />
-                <span className="absolute right-4 top-1/2 -translate-y-1/2 text-2xl">
-                  🔍
-                </span>
+            {/* Stats */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-blue-500">
+                <p className="text-sm text-gray-600 mb-2">Total Documente</p>
+                <p className="text-4xl font-bold text-blue-600">
+                  {images.length}
+                </p>
+              </div>
+              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-emerald-500">
+                <p className="text-sm text-gray-600 mb-2">Gata pentru Procesare</p>
+                <p className="text-4xl font-bold text-emerald-600">
+                  {images.length}
+                </p>
+              </div>
+              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-purple-500">
+                <p className="text-sm text-gray-600 mb-2">Stocaj Utilizat</p>
+                <p className="text-4xl font-bold text-purple-600">
+                  {(
+                    (images.reduce(
+                      (sum) => sum + Math.random() * 2048,
+                      0
+                    ) / 1024 / 1024).toFixed(2) 
+                  )}
+                  MB
+                </p>
               </div>
             </div>
 
+            {/* Images Table/List */}
+            <div className="bg-white rounded-xl shadow-md overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead className="bg-gray-50 border-b border-gray-200">
+                    <tr>
+                      <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">
+                        Tip
+                      </th>
+                      <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">
+                        Nume Fișier
+                      </th>
+                      <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">
+                        Data Încărcării
+                      </th>
+                      <th className="px-6 py-4 text-left text-sm font-bold text-gray-900">
+                        Acțiuni
+                      </th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {images.map((image, index) => (
+                      <tr
+                        key={image.id}
+                        className={`border-b border-gray-200 hover:bg-gray-50 transition ${
+                          index % 2 === 0 ? "bg-white" : "bg-gray-50"
+                        }`}
+                      >
+                        <td className="px-6 py-4">
+                          <span className="text-2xl">
+                            {getImagePreview(image.name)}
+                          </span>
+                        </td>
+                        <td className="px-6 py-4">
+                          <p className="font-semibold text-gray-900 truncate max-w-sm">
+                            {image.name}
+                          </p>
+                          <p className="text-xs text-gray-500 mt-1">
+                            ID: {image.id}
+                          </p>
+                        </td>
+                        <td className="px-6 py-4">
+                          <p className="text-sm text-gray-600">
+                            {formatDate(image.created_at)}
+                          </p>
+                        </td>
+                        <td className="px-6 py-4">
+                          <button
+                            onClick={() => setSelectedImage(image)}
+                            className="inline-block bg-blue-100 hover:bg-blue-200 text-blue-700 font-semibold py-2 px-4 rounded-lg transition"
+                          >
+                            Vizualizare
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
+
+        {/* Image Preview Modal */}
+        {selectedImage && (
+          <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+            <div className="bg-white rounded-xl shadow-2xl max-w-4xl w-full max-h-screen overflow-y-auto">
+              <div className="sticky top-0 bg-white border-b border-gray-200 p-6 flex items-center justify-between">
+                <h3 className="text-xl font-bold text-gray-900 truncate">
+                  {selectedImage.name}
+                </h3>
+                <button
+                  onClick={() => setSelectedImage(null)}
+                  className="text-gray-500 hover:text-gray-700 text-2xl font-bold"
+                >
+                  ✕
+                </button>
+              </div>
+              <div className="p-6">
+                <div className="bg-gray-100 rounded-lg p-8 text-center mb-6">
+                  {loadingImage ? (
+                    <div className="flex flex-col items-center justify-center py-12">
+                      <div className="w-8 h-8 border-4 border-emerald-200 border-t-emerald-500 rounded-full animate-spin mb-4"></div>
+                      <p className="text-gray-600">Se încarcă imaginea...</p>
+                    </div>
+                  ) : selectedImageData ? (
+                    <div className="max-h-96 flex items-center justify-center">
+                      <img
+                        src={selectedImageData}
+                        alt={selectedImage.name}
+                        className="max-w-full max-h-96 object-contain rounded-lg"
+                      />
+                    </div>
+                  ) : (
+                    <div>
+                      <div className="text-6xl mb-4">
+                        {getImagePreview(selectedImage.name)}
+                      </div>
+                      <p className="text-gray-600">
+                        {selectedImage.name.split(".").pop()?.toUpperCase()} -
+                        Stocată în Postgres
+                      </p>
+                    </div>
+                  )}
+                </div>
+                <div className="space-y-4">
+                  <div className="bg-blue-50 rounded-lg p-4 border-l-4 border-blue-500">
+                    <p className="text-sm text-gray-600 mb-1">Nume Fișier:</p>
+                    <p className="font-semibold text-gray-900">
+                      {selectedImage.name}
+                    </p>
+                  </div>
+                  <div className="bg-green-50 rounded-lg p-4 border-l-4 border-green-500">
+                    <p className="text-sm text-gray-600 mb-1">ID Bază de Date:</p>
+                    <p className="font-semibold text-gray-900">
+                      {selectedImage.id}
+                    </p>
+                  </div>
+                  <div className="bg-purple-50 rounded-lg p-4 border-l-4 border-purple-500">
+                    <p className="text-sm text-gray-600 mb-1">Data Încărcării:</p>
+                    <p className="font-semibold text-gray-900">
+                      {formatDate(selectedImage.created_at)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+ {/* Original Archive Content Below */}
+      {!loading && !error && images.length > 0 ? (
+        <>
+          <div className="mt-12 pt-8 border-t border-gray-200">
             {/* Filter Navigation - Ancore (Not Folders!) */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
               <button className="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition border-2 border-transparent hover:border-emerald-400 text-left">
@@ -99,51 +389,51 @@ export default function ArhivaPage() {
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-blue-500">
+              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-yellow-500">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                    <span>💬</span> Stiva de Discuție
+                    <span>⏳</span> În Curs de Procesare
                   </h3>
-                  <span className="bg-blue-100 text-blue-700 text-xs font-bold px-3 py-1 rounded-full">
-                    8
+                  <span className="bg-yellow-100 text-yellow-700 text-xs font-bold px-3 py-1 rounded-full">
+                    3
                   </span>
                 </div>
                 <p className="text-sm text-gray-600 mb-4">
-                  Documente cu conversații active
+                  OCR și clasificare în progres
                 </p>
                 <div className="space-y-2 text-sm text-gray-700">
-                  <div className="p-2 bg-blue-50 rounded hover:bg-blue-100 cursor-pointer">
-                    → Contract Popescu - 3 mesaje noi
+                  <div className="p-2 bg-yellow-50 rounded hover:bg-yellow-100 cursor-pointer">
+                    → Factură Orange - 450 RON
                   </div>
-                  <div className="p-2 bg-blue-50 rounded hover:bg-blue-100 cursor-pointer">
-                    → Factură Orange - 1 întrebare
+                  <div className="p-2 bg-yellow-50 rounded hover:bg-yellow-100 cursor-pointer">
+                    → Contract Închiriere...
                   </div>
                 </div>
               </div>
 
-              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-gray-400">
+              <div className="bg-white rounded-xl shadow-md p-6 border-t-4 border-green-500">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-bold text-gray-900 flex items-center gap-2">
-                    <span>📦</span> Stiva de Referință
+                    <span>✓</span> Finalizate
                   </h3>
-                  <span className="bg-gray-100 text-gray-700 text-xs font-bold px-3 py-1 rounded-full">
-                    234
+                  <span className="bg-green-100 text-green-700 text-xs font-bold px-3 py-1 rounded-full">
+                    24
                   </span>
                 </div>
                 <p className="text-sm text-gray-600 mb-4">
-                  Arhivă - Trecutul conservat
+                  Documente procesate și ancorate
                 </p>
                 <div className="space-y-2 text-sm text-gray-700">
-                  <div className="p-2 bg-gray-50 rounded hover:bg-gray-100 cursor-pointer">
-                    → Contracte 2023-2024
+                  <div className="p-2 bg-green-50 rounded hover:bg-green-100 cursor-pointer">
+                    → Decizie ANAF 2024 - Ancorat
                   </div>
-                  <div className="p-2 bg-gray-50 rounded hover:bg-gray-100 cursor-pointer">
-                    → Facturi arhivate
+                  <div className="p-2 bg-green-50 rounded hover:bg-green-100 cursor-pointer">
+                    → 23 alte documente...
                   </div>
                 </div>
               </div>
             </div>
-
+          </div>
             {/* Biblioraft Visual Metaphor */}
             <div className="bg-white rounded-xl shadow-md p-6 mb-8">
               <div className="flex items-center justify-between mb-6">
@@ -623,7 +913,8 @@ export default function ArhivaPage() {
             </div>
           </div>
         )}
-      </div>
+     
+     
     </div>
   );
 }
